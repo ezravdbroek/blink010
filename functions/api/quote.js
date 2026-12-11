@@ -1,6 +1,6 @@
 import { quoteAdminEmail, quoteCustomerEmail } from './_email-templates.js';
 
-const RESEND_API_KEY = 're_24tMFyEB_Ciw2b4xt2wFXYLjWEseyfZnt';
+let RESEND_API_KEY;
 const FROM_EMAIL = 'Blink Schoonmaak <info@blinkschoonmaak.nl>';
 const ADMIN_EMAIL = 'info@blinkschoonmaak.nl';
 const BCC_EMAIL = 'info@brandways.nl';
@@ -25,6 +25,7 @@ async function sendEmail({ from, to, bcc, replyTo, subject, html }) {
 
 export async function onRequestPost(context) {
   try {
+    RESEND_API_KEY = context.env.RESEND_API_KEY;
     const body = await context.request.json();
     const { naam, telefoon, email, adres, diensten, bericht } = body;
 
