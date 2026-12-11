@@ -548,6 +548,12 @@ import HeroBanner from '../../components/HeroBanner.astro';
           if (progressBar) progressBar.hidden = true;
           successEl.hidden = false;
 
+          // Google Ads conversion
+          const w = window as any;
+          if (typeof w.gtag === 'function') {
+            w.gtag('event', 'conversion', { send_to: 'AW-17724134060/XtYHCKz_l8MdEKylw4NC', value: 1.0, currency: 'EUR' });
+          }
+
           // Trigger SVG animation
           const circle = successEl.querySelector('.success-circle') as SVGCircleElement;
           const check = successEl.querySelector('.success-check') as SVGPathElement;
